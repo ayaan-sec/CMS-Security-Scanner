@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS Security Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CMS Security Scanner</h1>
+            <p class="subtitle">Check for SQL injection, XSS, weak passwords, misconfigs, file upload, open ports & more</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="targetUrl" 
+                        placeholder="Enter target URL (e.g., example.com)"
+                        class="input-field"
+                    />
+                    <button id="scanBtn" class="scan-btn">Start Scan</button>
+                </div>
+            </section>
+
+            <!-- Status Section -->
+            <section id="statusSection" class="status-section hidden">
+                <div class="spinner"></div>
+                <p id="statusText">Scanning...</p>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Scan Results</h2>
+                    <p id="targetDisplay"></p>
+                </div>
+
+                <!-- Risk Summary -->
+                <div class="risk-summary" id="riskSummary">
+                    <div class="risk-stat critical">
+                        <span class="risk-count">0</span>
+                        <span class="risk-label">Critical</span>
+                    </div>
+                    <div class="risk-stat high">
+                        <span class="risk-count">0</span>
+                        <span class="risk-label">High</span>
+                    </div>
+                    <div class="risk-stat medium">
+                        <span class="risk-count">0</span>
+                        <span class="risk-label">Medium</span>
+                    </div>
+                    <div class="risk-stat low">
+                        <span class="risk-count">0</span>
+                        <span class="risk-label">Low</span>
+                    </div>
+                </div>
+
+                <!-- Findings List -->
+                <div id="findingsList" class="findings-list"></div>
+
+                <button id="newScanBtn" class="new-scan-btn">New Scan</button>
+            </section>
+
+            <!-- Error Section -->
+            <section id="errorSection" class="error-section hidden">
+                <div class="error-box">
+                    <h3>Error</h3>
+                    <p id="errorText"></p>
+                    <button id="errorCloseBtn" class="close-btn">Close</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>⚠️ Use only on systems you own or have explicit permission to test</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
